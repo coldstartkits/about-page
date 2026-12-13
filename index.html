@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your About page, from ten answers - Fablevane</title>
+<meta name="description" content="Answer ten story questions and get a draft About page written from your own words. Free, no signup, nothing leaves your browser.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2343223F'/%3E%3Cpath d='M8 8l5 4h6l5-4-1.5 8c0 4.5-2.8 7.5-6.5 7.5S9.5 20.5 9.5 16L8 8z' fill='%23D9A94A'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#FBF7F1; --card:#FFFFFF; --ink:#2B1E2A; --ink-soft:#5E4C5C;
+    --plum:#43223F; --plum-dark:#33182F; --gold:#B8862B; --line:#E6DCCE; --line-soft:#F0E8DC;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:18px 20px 150px}
+  header.bar{display:flex; align-items:center; gap:9px; padding:6px 0 22px}
+  .mark{width:26px; height:26px; flex:0 0 auto; display:block}
+  .brand{font-size:15px; letter-spacing:.09em; text-transform:uppercase; font-weight:600; color:var(--plum)}
+  .brand span{color:var(--ink-soft); font-weight:400; letter-spacing:.02em; text-transform:none; font-size:13px}
+  h1{font-size:30px; line-height:1.15; margin:0 0 14px; letter-spacing:-.01em}
+  h2{font-size:22px; line-height:1.25; margin:0 0 8px; letter-spacing:-.01em}
+  p{margin:0 0 14px}
+  .lede{font-size:18px; color:var(--ink-soft)}
+  .small{font-size:14px; color:var(--ink-soft)}
+  .tiny{font-size:13px; color:var(--ink-soft)}
+  .screen{display:none}
+  .screen.on{display:block}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:100%; min-height:54px; padding:14px 20px; border-radius:13px;
+    font-size:17px; font-weight:600; font-family:inherit; cursor:pointer;
+    border:1px solid transparent; text-decoration:none; text-align:center;
+  }
+  .btn-primary{background:var(--plum); color:#fff}
+  .btn-primary:active{background:var(--plum-dark)}
+  .btn-ghost{background:transparent; color:var(--plum); border-color:var(--line)}
+  .btn-ghost:active{background:var(--line-soft)}
+  .btn:disabled{opacity:.45; cursor:default}
+  .btn-row{display:flex; gap:10px; margin-top:18px}
+  .btn-row .btn{width:auto; flex:1}
+  .nav{
+    position:fixed; left:0; right:0; bottom:0; z-index:5;
+    background:linear-gradient(to top, var(--paper) 62%, rgba(251,247,241,0));
+    padding:14px 20px calc(14px + env(safe-area-inset-bottom));
+  }
+  .nav-inner{max-width:640px; margin:0 auto; display:flex; gap:10px}
+  .nav .btn{flex:1}
+  .nav .btn-ghost{flex:0 0 96px}
+  .progress{display:flex; align-items:center; gap:12px; margin-bottom:20px}
+  .progress-text{font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); white-space:nowrap}
+  .track{flex:1; height:4px; background:var(--line); border-radius:2px; overflow:hidden}
+  .fill{height:100%; width:0; background:var(--gold); transition:width .25s ease}
+  .q-label{font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin:0 0 8px}
+  label.q{display:block; font-size:23px; line-height:1.28; font-weight:650; margin:0 0 10px; letter-spacing:-.01em}
+  .hint{font-size:16px; color:var(--ink-soft); margin:0 0 18px}
+  textarea{
+    width:100%; min-height:150px; padding:14px 15px; font-size:17px; line-height:1.5;
+    font-family:inherit; color:var(--ink); background:var(--card);
+    border:1px solid var(--line); border-radius:13px; resize:vertical; display:block;
+  }
+  textarea:focus{outline:none; border-color:var(--plum); box-shadow:0 0 0 3px rgba(67,34,63,.09)}
+  .skip{background:none; border:0; padding:14px 2px; margin-top:6px; font:inherit; font-size:15px; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 20px}
+  .draft{font-family:Georgia,"Iowan Old Style","Times New Roman",serif; font-size:18px; line-height:1.66; color:#241A23}
+  .draft p{margin:0 0 18px}
+  .draft p:last-child{margin-bottom:0}
+  .block{margin-top:26px}
+  .block h3{font-size:14px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 10px; font-weight:700}
+  ol.edits{margin:0; padding-left:22px; font-size:16px; color:var(--ink)}
+  ol.edits li{margin-bottom:9px}
+  .next{margin-top:26px; padding:20px; background:#F5EDE3; border-radius:16px; border:1px solid var(--line)}
+  .next p:last-child{margin-bottom:0}
+  a{color:var(--plum); text-underline-offset:2px}
+  .next a{font-weight:600}
+  footer{margin-top:34px; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--ink-soft); line-height:1.5}
+  .flash{position:fixed; left:50%; transform:translateX(-50%); bottom:96px; background:var(--plum); color:#fff; padding:10px 18px; border-radius:999px; font-size:14px; font-weight:600; opacity:0; pointer-events:none; transition:opacity .2s ease; z-index:9}
+  .flash.on{opacity:1}
+  .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  @media (min-width:560px){
+    h1{font-size:36px}
+    .wrap{padding-bottom:170px}
+    .card{padding:30px 28px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="7" fill="#43223F"/>
+      <path d="M8 8.2l4.6 3.6h6.8L24 8.2l-1.3 7.6c0 4.3-2.7 7.2-6.7 7.2s-6.7-2.9-6.7-7.2L8 8.2z" fill="#D9A94A"/>
+      <circle cx="13" cy="16" r="1.15" fill="#43223F"/>
+      <circle cx="19" cy="16" r="1.15" fill="#43223F"/>
+    </svg>
+    <div class="brand">Fablevane <span>free tool</span></div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="screen on" id="s-intro">
+    <h1>Your About page, from ten answers.</h1>
+    <p class="lede">Ten questions, one at a time. At the end you get a draft About page built from your own words, ready to copy and edit.</p>
+    <p class="lede">No signup, no email, nothing to install. Your answers never leave this page.</p>
+    <p class="small">About ten minutes. Short answers are fine. You can go back and change any of them.</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="start">Start with question 1</button>
+    </div>
+  </section>
+
+  <!-- QUESTION -->
+  <section class="screen" id="s-q">
+    <div class="progress">
+      <div class="progress-text" id="p-text">Question 1 of 10</div>
+      <div class="track"><div class="fill" id="p-fill"></div></div>
+    </div>
+    <p class="q-label" id="q-label">Ordinary world</p>
+    <label class="q" id="q-text" for="answer">Who is your customer before they find you?</label>
+    <p class="hint" id="q-hint"></p>
+    <textarea id="answer" rows="5" autocomplete="off" autocapitalize="sentences" spellcheck="true"></textarea>
+    <button class="skip" id="skip" type="button">Skip this one</button>
+    <p class="visually-hidden" id="live" aria-live="polite"></p>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="s-result">
+    <h2>Your draft About page</h2>
+    <p class="small">Written from your answers, in your words. Edit it before you publish: the sentences are yours, the order is the method.</p>
+    <div class="card"><div class="draft" id="draft"></div></div>
+
+    <div class="block">
+      <h3>Four edits before you publish</h3>
+      <ol class="edits">
+        <li>Cut every word you would not say out loud. Nobody says "solutions" in a kitchen at six in the morning.</li>
+        <li>Swap one claim for one concrete detail: a day, a number, an object on the desk.</li>
+        <li>Read it aloud. Wherever you sound like a brochure, rewrite that sentence.</li>
+        <li>Add one line at the end telling the reader what to do next.</li>
+      </ol>
+    </div>
+
+    <div class="next">
+      <p><strong>This is the short version.</strong></p>
+      <p class="small">The Founder Story Kit takes the same ten answers and turns them into the brand story, the origin story, the pitch and the LinkedIn bio. The free sample is a six-page PDF with the five story lenses, the full About page layout and the edit checklist.</p>
+      <p><a href="https://fablevane.gumroad.com/l/free-sample" rel="noopener">Get the free sample</a> <span class="tiny">(Gumroad asks for an email at checkout; it is free)</span></p>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="copy">Copy the draft</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="edit">Edit my answers</button>
+      <button class="btn btn-ghost" id="restart">Start over</button>
+    </div>
+
+    <footer>
+      <p>Made by Fablevane, a small studio that helps founders find the one story behind their business. No accounts, no cookies, no tracking: the page has no connection to any server while you use it.</p>
+    </footer>
+  </section>
+</div>
+
+<div class="nav" id="nav" hidden>
+  <div class="nav-inner">
+    <button class="btn btn-ghost" id="back" type="button">Back</button>
+    <button class="btn btn-primary" id="next" type="button">Next</button>
+  </div>
+</div>
+
+<div class="flash" id="flash" role="status"></div>
+
+<script>
+/*ENGINE-START*/
+var QUESTIONS = [
+  { label: 'Ordinary world',
+    q: 'Who is your customer before they find you?',
+    hint: 'Describe one real person on one ordinary day. Where are they, what are they doing, what do they put up with?',
+    placeholder: 'A cafe owner in her thirties, doing the rota on her phone in the walk-in at six in the morning, before service.' },
+  { label: 'The break',
+    q: 'What happens that makes the ordinary day stop working?',
+    hint: 'A missed deadline, a bad launch, a slow month, a night of doubt. Pick the one that actually happened.',
+    placeholder: 'The week the card machine went down and she spent three evenings rebuilding the takings from paper receipts.' },
+  { label: 'The want',
+    q: 'What do they say they want?',
+    hint: 'Then say what they actually want underneath it: respect, freedom, relief, to be seen.',
+    placeholder: 'They say they want better software. What they want is to stop being the only person who knows how any of it works.' },
+  { label: 'The fear',
+    q: 'What stops them from acting?',
+    hint: 'Name the one fear, in their words.',
+    placeholder: 'That if they hand the books to someone else, they find out how far behind they are.' },
+  { label: 'The guide',
+    q: 'When did you stand where they stand?',
+    hint: 'Write the moment you had the same problem, and what it cost you.',
+    placeholder: 'I ran the books for two cafes. One April I filed late and paid a fine out of my own pocket because I was too proud to ask for help.' },
+  { label: 'The mistake',
+    q: 'What did you get wrong at first?',
+    hint: 'A story with no mistake in it is an ad, and people can tell.',
+    placeholder: 'I built a spreadsheet that did everything. Nobody used it, because it asked them to change how they worked.' },
+  { label: 'The turn',
+    q: 'What did you learn or change that worked?',
+    hint: 'Say it as one plain action, not a method name.',
+    placeholder: 'I started doing the first month myself, in their kitchen, on their laptop, with them watching.' },
+  { label: 'The change',
+    q: 'What is different for a customer after they work with you?',
+    hint: 'Show it as a scene, not a number.',
+    placeholder: 'On the last Friday of the month she closes the till, opens one page, and is done before the staff finish cleaning.' },
+  { label: 'The belief',
+    q: 'What do you believe that most people in your field do not?',
+    hint: 'Finish the line: "Most people think ___. I think ___, because ___."',
+    placeholder: 'Most people think small businesses need better tools. I think they need fewer, and someone to sit with them while they learn the ones they have.' },
+  { label: 'The moment',
+    q: 'Which single scene shows the change?',
+    hint: 'Small and specific: a founder reading their About page aloud and smiling. This is the picture you keep coming back to.',
+    placeholder: 'A woman reading her own About page out loud to her business partner across a kitchen table, then saying "that is us".' }
+];
+
+function tidy(s){
+  s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  if (/^(none|n\/a|na|nil|nothing|no|idk|dunno|-+|\?+)$/i.test(s)) return '';
+  s = s.replace(/\s+([,.;:!?])/g, '$1');
+  s = s.replace(/([,;:])\1+/g, '$1');
+  s = s.replace(/([.!?])([A-Za-z])/g, '$1 $2');
+  s = s.charAt(0).toUpperCase() + s.slice(1);
+  if (!/[.!?…"”'’)\]]$/.test(s)) s += '.';
+  return s;
+}
+
+var SAFE_LOWER = /^(a|an|the|that|this|these|those|they|she|he|it|we|you|my|our|their|his|her|its|nobody|no|not|nothing|there|here|when|if|because|most|many|some|every|each|people|customers|founders|clients|being|having|and|but|so|then|to|in|on|for|with|at|by|from|without|before|after|while|once|until|whether|what|why|how|who|id|i'd|i've|i'm)\b/i;
+
+function lowerFirst(s){
+  if (!s) return s;
+  if (/^I\b/.test(s) || /^I'/.test(s)) return s;
+  if (SAFE_LOWER.test(s)) return s.charAt(0).toLowerCase() + s.slice(1);
+  return s;
+}
+
+function polish(text){
+  return text
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .replace(/([.!?])([A-Za-z])/g, '$1 $2')
+    .replace(/([.!?]\s+)([a-z])/g, function(m, p, c){ return p + c.toUpperCase(); })
+    .replace(/^([a-z])/, function(m, c){ return c.toUpperCase(); })
+    .trim();
+}
+
+function buildAbout(raw){
+  var a = (raw || []).map(tidy);
+  var blocks = [];
+  var p;
+
+  if (a[0]) blocks.push(a[0] + ' That is the person I had in mind.');
+
+  if (a[2] || a[3]) {
+    p = '';
+    if (a[2]) p += a[2];
+    if (a[3]) p += (a[2] ? ' ' : '') + 'What stops them is rarely the thing they name: ' + lowerFirst(a[3]);
+    blocks.push(p);
+  }
+
+  if (a[1]) blocks.push('Then the ordinary week stops working. ' + a[1]);
+
+  if (a[4] || a[5]) {
+    p = '';
+    if (a[4]) p += 'I am not writing this from the outside. ' + a[4];
+    if (a[5]) p += (a[4] ? ' ' : '') + 'My first attempt was worse. ' + a[5];
+    blocks.push(p);
+  }
+
+  if (a[6] || a[7]) {
+    p = '';
+    if (a[6]) p += a[6];
+    if (a[7]) p += (a[6] ? ' ' : '') + 'Here is what that looks like now. ' + a[7];
+    blocks.push(p);
+  }
+
+  if (a[9]) blocks.push('The picture I keep in my head is this. ' + a[9]);
+  if (a[8]) blocks.push(a[8]);
+
+  return blocks.map(polish).filter(function(x){ return x.length > 0; });
+}
+
+function wordCount(blocks){
+  var text = (blocks || []).join(' ');
+  return text ? text.split(/\s+/).length : 0;
+}
+/*ENGINE-END*/
+
+(function(){
+  var KEY = 'fablevane.about.v1';
+  var answers = [];
+  var index = 0;
+  var els = {
+    screens: { intro: document.getElementById('s-intro'), q: document.getElementById('s-q'), result: document.getElementById('s-result') },
+    pText: document.getElementById('p-text'),
+    pFill: document.getElementById('p-fill'),
+    qLabel: document.getElementById('q-label'),
+    qText: document.getElementById('q-text'),
+    qHint: document.getElementById('q-hint'),
+    answer: document.getElementById('answer'),
+    live: document.getElementById('live'),
+    nav: document.getElementById('nav'),
+    next: document.getElementById('next'),
+    back: document.getElementById('back'),
+    draft: document.getElementById('draft'),
+    flash: document.getElementById('flash')
+  };
+
+  function show(name){
+    Object.keys(els.screens).forEach(function(k){
+      els.screens[k].classList.toggle('on', k === name);
+    });
+    els.nav.hidden = (name !== 'q');
+  }
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      if (saved && saved.answers && saved.answers.length === QUESTIONS.length) {
+        answers = saved.answers.map(function(x){ return typeof x === 'string' ? x : ''; });
+      }
+    } catch(e){}
+  }
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify({ answers: answers })); } catch(e){}
+  }
+
+  function renderQuestion(){
+    var q = QUESTIONS[index];
+    els.pText.textContent = 'Question ' + (index + 1) + ' of ' + QUESTIONS.length;
+    els.pFill.style.width = ((index + 1) / QUESTIONS.length * 100) + '%';
+    els.qLabel.textContent = q.label;
+    els.qText.textContent = q.q;
+    els.qHint.textContent = q.hint;
+    els.answer.placeholder = q.placeholder || '';
+    els.answer.value = answers[index] || '';
+    els.back.textContent = index === 0 ? 'Restart' : 'Back';
+    els.next.textContent = index === QUESTIONS.length - 1 ? 'Build my About page' : 'Next';
+    els.live.textContent = 'Question ' + (index + 1) + ' of ' + QUESTIONS.length + ': ' + q.q;
+    setTimeout(function(){
+      try { els.answer.focus({ preventScroll: true }); } catch(e){}
+    }, 60);
+  }
+
+  function currentAnswer(){
+    return (els.answer.value || '').trim();
+  }
+
+  function commit(){
+    answers[index] = currentAnswer();
+    save();
+  }
+
+  function goNext(){
+    commit();
+    if (index === QUESTIONS.length - 1) {
+      build();
+      return;
+    }
+    index += 1;
+    renderQuestion();
+  }
+
+  function goBack(){
+    commit();
+    if (index === 0) {
+      if (currentAnswer() || answers.some(function(x){ return x && x.trim(); })) {
+        if (!confirm('Clear your answers and start again?')) return;
+      }
+      answers = [];
+      save();
+      show('intro');
+      window.scrollTo(0, 0);
+      return;
+    }
+    index -= 1;
+    renderQuestion();
+  }
+
+  function build(){
+    var blocks = buildAbout(answers);
+    var words = wordCount(blocks);
+    els.draft.innerHTML = '';
+    if (words < 40) {
+      var p = document.createElement('p');
+      p.textContent = 'There is not quite enough here to build a page yet. Go back and add a few more answers, even in rough notes: the draft is built from your own sentences, so the more you give it, the better it reads.';
+      els.draft.appendChild(p);
+    } else {
+      blocks.forEach(function(text){
+        var p = document.createElement('p');
+        p.textContent = text;
+        els.draft.appendChild(p);
+      });
+    }
+    show('result');
+    window.scrollTo(0, 0);
+  }
+
+  function flash(message){
+    els.flash.textContent = message;
+    els.flash.classList.add('on');
+    setTimeout(function(){ els.flash.classList.remove('on'); }, 1800);
+  }
+
+  function draftText(){
+    var parts = [];
+    els.draft.querySelectorAll('p').forEach(function(p){ parts.push(p.textContent); });
+    return parts.join('\n\n');
+  }
+
+  function copyDraft(){
+    var text = draftText();
+    var done = function(){ flash('Copied. Paste it into your page.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ flash('Copy failed. Select the text and copy it yourself.'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  document.getElementById('start').addEventListener('click', function(){
+    index = 0;
+    renderQuestion();
+    show('q');
+    window.scrollTo(0, 0);
+  });
+
+  els.next.addEventListener('click', goNext);
+  els.back.addEventListener('click', goBack);
+
+  document.getElementById('skip').addEventListener('click', function(){
+    answers[index] = '';
+    save();
+    if (index === QUESTIONS.length - 1) { build(); return; }
+    index += 1;
+    renderQuestion();
+  });
+
+  els.answer.addEventListener('keydown', function(e){
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+      e.preventDefault();
+      goNext();
+    }
+  });
+
+  els.answer.addEventListener('input', function(){
+    answers[index] = els.answer.value;
+    save();
+  });
+
+  document.getElementById('copy').addEventListener('click', copyDraft);
+
+  document.getElementById('edit').addEventListener('click', function(){
+    index = 0;
+    renderQuestion();
+    show('q');
+    window.scrollTo(0, 0);
+  });
+
+  document.getElementById('restart').addEventListener('click', function(){
+    if (!confirm('Clear your answers and start again?')) return;
+    answers = [];
+    save();
+    index = 0;
+    show('intro');
+    window.scrollTo(0, 0);
+  });
+
+  load();
+  if (answers.some(function(x){ return x && x.trim(); })) {
+    document.getElementById('start').textContent = 'Continue where I left off';
+  }
+})();
+</script>
+</body>
+</html>
