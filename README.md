@@ -28,4 +28,4 @@ Open `index.html` in a browser. There is nothing to build and nothing to install
 
 ## Licence
 
-MIT
+Free to use, copy and adapt. No warranty.
