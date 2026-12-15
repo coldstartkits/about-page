@@ -4,7 +4,7 @@ A free, single-file tool that turns ten story questions into a draft About page.
 
 - Ten questions, one at a time, answered in the founder's own words.
 - At the end: a draft About page built from those answers, ready to copy and edit.
-- No signup, no email, no backend, no API keys, no analytics. One HTML file with inline CSS and JS.
+- No signup, no email, no backend, no API keys. One HTML file with inline CSS and JS; visits are counted with GoatCounter, without cookies.
 - Answers are saved only in the visitor's own browser (localStorage) so a refresh does not lose them.
 
 Live: https://coldstartkits.github.io/about-page/
